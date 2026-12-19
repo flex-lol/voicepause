@@ -21,7 +21,7 @@ try {
         gcc -c ../build/empty.c -o ../build/default-manifest.o
         if ($LASTEXITCODE) { throw 'gcc failed' }
         g++ -std=c++17 -O2 -s -Wall -Wextra -municode -mwindows -static '-B../build/' main.cpp ../build/app.res `
-            -o ../build/VoicePause.exe -lgdiplus -lole32 -luuid -lcomctl32 -ldwmapi -lshell32 -ladvapi32
+            -o ../build/VoicePause.exe -lgdiplus -lole32 -luuid -lcomctl32 -ldwmapi -lshell32 -ladvapi32 -lavrt
         if ($LASTEXITCODE) { throw 'g++ failed (if VoicePause is running, exit it from the tray first)' }
     } finally { Pop-Location }
     Remove-Item build\app.res, build\empty.c, build\default-manifest.o
